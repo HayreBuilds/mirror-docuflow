@@ -1,79 +1,65 @@
-# 🚀 DOCUFLOW
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/HayreBuilds/docuflow/pulls)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/HayreBuilds/docuflow/ci.yml?branch=main)](https://github.com/HayreBuilds/docuflow/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/HayreBuilds/docuflow/pulls)
-[![Star History](https://img.shields.io/github/stars/HayreBuilds/docuflow?style=social)](https://github.com/HayreBuilds/docuflow/stargazers)
+# DocuFlow — Intelligent Document Data Extraction
 
-**Intelligent Document Processing & OCR Pipeline.**
+> Upload any document. Get perfectly structured JSON out. No manual data entry ever again.
 
-> **DOCUFLOW** is a high-performance full-stack application leveraging the latest NVIDIA NIM APIs to solve complex domain-specific challenges with state-of-the-art AI.
+DocuFlow handles invoices, contracts, receipts, bank statements, IDs, and forms — extracting structured data via NVIDIA's document intelligence suite and exposing it as a clean API.
 
----
+## Features
 
-## ✨ Key Features
+- **Universal Document Parsing** — PDFs, images, scans, photos
+- **Table Extraction** — PaddleOCR + NemoRetriever for complex tables
+- **OCR** — Nemotron-OCR for scanned/photographed documents
+- **Layout Understanding** — Page elements, headers, footers, signatures
+- **Schema Mapping** — LLaMA-70B maps extracted fields to your JSON schema
+- **PII Detection** — GLiNER flags SSNs, passport numbers, bank accounts
+- **Confidence Scoring** — ReRank scores each extracted field
+- **Searchable Archive** — All documents indexed for semantic retrieval
 
-- **🧠 Powered by NVIDIA NIM**: Seamless integration with specialized AI endpoints.
-- **⚛️ Modern Tech Stack**: Built with React, Express, and TypeScript.
-- **🛡️ Enterprise Ready**: Includes security middleware, PII detection, and rate limiting.
-- **⚡ Real-time Processing**: Streaming support for LLM responses and real-time data visualization.
-- **🎨 Premium UI**: Beautiful, responsive interface designed for power users.
+## Tech Stack
 
----
+- **Frontend**: React 18 + TypeScript + Tailwind CSS + Vite
+- **Backend**: Node.js + Express + TypeScript + Multer
+- **Database**: SQLite for document storage
+- **AI**: 8 NVIDIA NIM endpoints
 
-## 🚀 Quick Start
+## Quick Start
 
-### 1. Configure Environment
-Create a `.env` file in the root directory:
-```env
-NVIDIA_API_KEY=nvapi-your-key-here
-PORT=3001
-```
-
-### 2. Install & Run
 ```bash
-# Install dependencies
-npm install
+git clone https://github.com/HayreBuilds/docuflow.git
+cd docuflow
+cp .env.example .env
 
-# Start development server
-npm run dev
+cd backend && npm install
+cd ../frontend && npm install
+
+cd backend && npm run dev
+cd ../frontend && npm run dev
 ```
 
----
+## API Endpoints
 
-## 🛠️ Tech Stack
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/api/documents/upload` | Upload a document |
+| POST | `/api/documents/extract` | Extract data with custom schema |
+| GET | `/api/documents` | List processed documents |
+| GET | `/api/documents/:id` | Get extraction results |
+| POST | `/api/search` | Semantic document search |
+| DELETE | `/api/documents/:id` | Delete document |
 
-- **Frontend**: React 18, Tailwind CSS, Lucide Icons, Axios
-- **Backend**: Node.js, Express, TypeScript, Helmet, Morgan
-- **AI Models**: NVIDIA NIM (Nemotron, LLaMA-Vision, ESMFold, etc.)
+## NVIDIA Endpoints Used
 
----
+- `nemoretriever-parse` — PDF structure extraction
+- `nvidia/nemotron-ocr-v1` — Image/scan OCR
+- `nemotron-table-structure-v1` — Table detection and extraction
+- `nemotron-page-elements-v3` — Page layout analysis
+- `llama-3.1-70b-instruct` — Schema field mapping
+- `gliner-pii` — Sensitive data flagging
+- `nv-embedqa-e5-v5` — Document semantic indexing
+- `rerank-qa-mistral-4b` — Field confidence scoring
 
-## 🤝 Contributing
+## License
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) to get started.
-
----
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-## 💖 Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=HayreBuilds/docuflow&type=Date)](https://star-history.com/#HayreBuilds/docuflow&Date)
-
----
-
-## 🛡️ Badge
-
-Add this to your own project's README to show you use **DOCUFLOW**:
-
-[![Powered by DOCUFLOW](https://img.shields.io/badge/Powered--by-DOCUFLOW-blue)](https://github.com/HayreBuilds/docuflow)
-
-```md
-[![Powered by DOCUFLOW](https://img.shields.io/badge/Powered--by-DOCUFLOW-blue)](https://github.com/HayreBuilds/docuflow)
-```
+MIT
